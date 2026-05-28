@@ -13,6 +13,8 @@ Learning (g)RPC and Protocol Buffers in my own way.
 
 In gRPC, a client application can **directly call a method on a server application on a different machine as if it were a local object**. One can define a gRPC server in, let's say, C++ and clients (stubs), implemented in different languages like Python, Java and others that support gRPC, can invoke server's methods.
 
+![gRPC-server-and-stubs](./images/gRPC-server-stubs.svg)
+
 From now on, the default Protocol Buffers will be used to write specifications where servers, clients, (payload) messages, data structures and other related things are defined. These specification files are plain text file with a *.proto* extension.
 
 ### Quickstart notes
