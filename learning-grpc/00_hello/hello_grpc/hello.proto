@@ -43,6 +43,10 @@ message EchoResponse {
 // - and so forth.
 // But messages do not have obvious (!) default values.
 // A message field is either set explicitly or is not at all.
+//
+// Concerning optional keyword for the "length" field.
+// In proto3 "optional" enables presence tracking
+// which can be used to determine whether the field was set explicitly with a non-None value or not.
 
 // Do have a look at the hello_lib/hello_grpc/__init__.py contents.
 // You'll notice that some commentaries from here are turned into docstrings.

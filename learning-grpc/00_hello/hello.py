@@ -25,19 +25,23 @@ class Echoer(EchoerServiceBase):
     async def echo(self, message: EchoRequest) -> EchoResponse:
         uid = uuid4()
         return EchoResponse(
-            id=Uuid(value=uid.bytes), text=message.text, length=len(message.text)
+            id=Uuid(value=uid.bytes),
+            text=message.text,
+            length=len(message.text),
         )
 
 
 is_server_started_event = asyncio.Event()
 
 
-async def run_server(start_event: asyncio.Event, *, host="localhost", port=50051):
+async def run_server(
+    start_event: asyncio.Event, *, host: str = "localhost", port: int = 50051
+) -> None:
     server = Server([Echoer()])
     # Note: graceful_exit isn't supported in Windows
     with graceful_exit([server]):
         await server.start(host, port)
-        LOGGER.info(f"Serving on {host}:{port}")
+        LOGGER.info("Serving on %s:%d", host, port)
         start_event.set()
         try:
             await server.wait_closed()
@@ -46,15 +50,15 @@ async def run_server(start_event: asyncio.Event, *, host="localhost", port=50051
             server.close()
             await server.wait_closed()
         finally:
-            LOGGER.info(f"Stopped serving on {host}:{port}")
+            LOGGER.info("Stopped serving on %s:%d", host, port)
 
 
-async def main():
+async def main() -> None:
     host, port = "127.0.0.1", 50051
     server_task = asyncio.create_task(
         run_server(is_server_started_event, host=host, port=port)
     )
-    LOGGER.info("Waiting for server to start...")
+    LOGGER.info("Waiting for the server to start...")
     await is_server_started_event.wait()
     LOGGER.info("The server has been started.")
 
