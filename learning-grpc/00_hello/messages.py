@@ -16,7 +16,11 @@ LOGGER.warning(
 response = EchoResponse(text="!", length=1)
 LOGGER.info("Response1 - no id specified: %s", response)
 map = response.to_dict(casing=Casing.SNAKE)
-LOGGER.info("The id field is ommitted: %s\n", map)
+LOGGER.info("The id field is omitted: %s\n", map)
+
+# For message fields, the field is not set by default.
+# Its exact value is language-dependent.
+# https://protobuf.dev/programming-guides/proto3/#default
 
 response = EchoResponse(id=None, text="?", length=1)
 LOGGER.info("Response2 - id is None: %s", response)
@@ -95,7 +99,7 @@ response = EchoResponse(id=guid, length=0)
 LOGGER.info("Response10 - no text in the message: %s", response)
 map = response.to_dict(include_default_values=True)
 LOGGER.info(
-    "text is default (empty string), length is 0 (not default None): %s\n", map
+    "text -> empty string (default), length -> 0 (not default None): %s\n", map
 )
 
 guid = Uuid(value=uuid4().bytes)
