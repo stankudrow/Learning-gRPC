@@ -18,3 +18,59 @@ test = [
     "pytest-asyncio~=1.4",
     "pytest-random-order~=1.2",
 ]
+
+[tool.ruff]
+line-length = 80
+exclude = [
+    "__pycache__",
+    "build",
+    "dist",
+    ".git",
+    "docs",
+    "tests/**",
+    "*_lib/**"
+]
+
+[tool.ruff.format]
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+indent-style = "space"
+line-ending = "auto"
+quote-style = "double"
+skip-magic-trailing-comma = false
+
+[tool.ruff.lint]
+# https://docs.astral.sh/ruff/rules/
+select = [
+    "ANN",
+    "ARG",
+    "ASYNC",
+    "B",
+    "BLE",
+    "C4",
+    "DTZ",
+    "E",
+    "F",
+    "FA",
+    "FBT",
+    "FIX",
+    "FLY",
+    "G",
+    "I",
+    "ICN",
+    "ISC",
+    "N",
+    "PIE",
+    "PTH",
+    "RET",
+    "RSE",
+    "RUF",
+    "SIM",
+    "SLF",
+    "SLOT",
+    "TC",
+    "TD",
+    "TID",
+    "UP",
+    "W"
+]
