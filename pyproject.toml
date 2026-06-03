@@ -1,0 +1,76 @@
+[project]
+name = "learning-grpc"
+version = "0.1.0"
+requires-python = "~=3.12.0"
+dependencies = [
+    "betterproto2-compiler~=0.10.1",
+    "grpcio-tools~=1.80.0",
+    "grpclib~=0.4",
+]
+
+[dependency-groups]
+lint = [
+    "ruff~=0.15.14",
+    "ty==0.0.39",
+]
+test = [
+    "pytest~=9.0",
+    "pytest-asyncio~=1.4",
+    "pytest-random-order~=1.2",
+]
+
+[tool.ruff]
+line-length = 80
+exclude = [
+    "__pycache__",
+    "build",
+    "dist",
+    ".git",
+    "docs",
+    "tests/**",
+    "*_lib/**"
+]
+
+[tool.ruff.format]
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+indent-style = "space"
+line-ending = "auto"
+quote-style = "double"
+skip-magic-trailing-comma = false
+
+[tool.ruff.lint]
+# https://docs.astral.sh/ruff/rules/
+select = [
+    "ANN",
+    "ARG",
+    "ASYNC",
+    "B",
+    "BLE",
+    "C4",
+    "DTZ",
+    "E",
+    "F",
+    "FA",
+    "FBT",
+    "FIX",
+    "FLY",
+    "G",
+    "I",
+    "ICN",
+    "ISC",
+    "N",
+    "PIE",
+    "PTH",
+    "RET",
+    "RSE",
+    "RUF",
+    "SIM",
+    "SLF",
+    "SLOT",
+    "TC",
+    "TD",
+    "TID",
+    "UP",
+    "W"
+]

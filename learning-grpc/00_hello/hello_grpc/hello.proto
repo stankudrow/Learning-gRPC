@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+// Messages from a linter:
+// - Files must have a package defined.
+// - Files with package "hello_grpc" must be within a directory "hello_grpc" relative to root but were in directory ".".
+// - Unexpected integer literal after `package` declaration (for 00_hello package name).
+package hello_grpc;
+// A package in Protocol Buffers is a namespace.
+// Its purpose is to prevent naming conflicts and organise code.
+
+message UUID {
+  bytes value = 1;
+}
+// I have defined a custom UUID message (class) because UUID is not a standard type.
+// The UUID message has the field "value" of type bytes.
+// It also has a field number (1) that identifies the field in binary encoding.
+// When a message is serialized to bytes, the field number identifies which field the data belongs to.
+// Once a field number is used in a released protocol, you should never reuse it, even if the field is removed.
+
+service EchoerService {
+  // rpc method Echo that:
+  // - accepts an EchoRequest message
+  // - returns an EchoResponse message
+  rpc Echo(EchoRequest) returns (EchoResponse);
+}
+// From linter -> RPC name "echo" should be PascalCase, such as "Echo".
+
+message EchoRequest {
+  string text = 1; // request message text
+}
+
+message EchoResponse {
+  UUID id = 1; // response id (nullable)
+  string text = 2; // response message text
+  optional int32 length = 3; // response message length (optional -> nullable)
+}
+// In proto3, all fields are implicitly optional by default — this is a key difference from proto2
+// That is why `UUID id = 1` will be generated into `id: "Uuid | None" = betterproto2.field(1, betterproto2.TYPE_MESSAGE, optional=True)`
+// Scalar types have obvious (!) default values:
+// - string --> "" (empty string);
+// - int/uint/float --> 0;
+// - bool --> False;
+// - and so forth.
+// But messages do not have obvious (!) default values.
+// A message field is either set explicitly or is not at all.
+//
+// Concerning optional keyword for the "length" field.
+// In proto3 "optional" enables presence tracking
+// which can be used to determine whether the field was set explicitly with a non-None value or not.
+
+// Do have a look at the hello_lib/hello_grpc/__init__.py contents.
+// You'll notice that some commentaries from here are turned into docstrings.
